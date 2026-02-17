@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Encuesta — Nombre Empresa AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif;background:#0D2137;min-height:100vh}
+.hdr{background:linear-gradient(135deg,#0D2137,#1B3A5C);padding:20px;color:#fff;text-align:center;border-bottom:3px solid #D4A843}
+.hdr h1{font-size:19px;margin-bottom:6px}
+.hdr p{color:#D6EAF8;font-size:12px;max-width:500px;margin:0 auto}
+.wrap{max-width:700px;margin:0 auto;padding:12px}
+.box{background:#fff;border-radius:12px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.box h2{font-size:16px;color:#1B3A5C;margin-bottom:8px}
+.box .sub{font-size:13px;color:#6B7B8D;margin-bottom:14px;line-height:1.5}
+.inp{width:100%;padding:14px;border:2px solid #ddd;border-radius:10px;font-size:17px;outline:none;-webkit-appearance:none;appearance:none}
+.inp:focus{border-color:#2E86C1}
+.pbar{height:8px;background:#E0E6ED;border-radius:4px;overflow:hidden;margin-bottom:6px}
+.pfill{height:100%;background:linear-gradient(90deg,#2E86C1,#D4A843);border-radius:4px;transition:width .4s}
+.pinfo{display:flex;justify-content:space-between;font-size:12px;color:#6B7B8D;margin-bottom:8px}
+.steps{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.stp{padding:3px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.s-done{background:#27AE60;color:#fff}
+.s-now{background:#2E86C1;color:#fff}
+.s-wait{background:#E0E6ED;color:#999}
+.cat{font-size:11px;font-weight:700;color:#D4A843;text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid #eee}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.card{padding:14px 8px;border:2px solid #E0E6ED;border-radius:8px;font-size:14px;font-weight:500;color:#4A4A5A;text-align:center;background:#fff;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-user-select:none;user-select:none}
+.card.on{border-color:#2E86C1;background:#EBF5FB;color:#1B3A5C;font-weight:700}
+.acts{display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap}
+.bt{padding:14px 28px;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;min-height:48px;-webkit-appearance:none;appearance:none}
+.bt-go{background:#27AE60;color:#fff;font-size:17px;padding:16px 40px;width:100%}
+.bt-ok{background:#2E86C1;color:#fff;width:100%}
+.bt-cl{background:#E0E6ED;color:#4A4A5A}
+.bt-gd{background:#D4A843;color:#0D2137;width:100%}
+.bt[disabled]{opacity:.5}
+.cnt{display:inline-block;background:#2E86C1;color:#fff;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;margin-left:4px}
+.res{background:linear-gradient(135deg,#0D2137,#1B3A5C);border-radius:12px;padding:28px;color:#fff;text-align:center}
+.res h2{font-size:20px;margin-bottom:8px}
+.win{display:inline-block;background:#D4A843;color:#0D2137;padding:8px 16px;border-radius:20px;font-size:16px;font-weight:700;margin:5px}
+.cbox{background:#F4F7FA;border:1px solid #ddd;border-radius:8px;padding:14px;margin-top:14px;font-size:12px;color:#1A1A2E;white-space:pre-wrap;line-height:1.6;text-align:left}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+<h1>Ayúdanos a elegir el nombre de nuestra empresa de IA</h1>
+<p>Estamos creando una empresa de tecnología enfocada en agentes de inteligencia artificial. Tu opinión es muy valiosa.</p>
+</div>
+
+<div class="wrap">
+<div class="box" id="P0">
+<h2>Antes de empezar</h2>
+<p class="sub">Escribe tu nombre para identificar tu selección. Pasarás por 6 rondas rápidas hasta elegir tus 3 favoritos.</p>
+<input type="text" class="inp" id="NM" placeholder="Tu nombre...">
+<div class="acts">
+<div class="bt bt-go" id="B0" role="button" tabindex="0">Comenzar encuesta</div>
+</div>
+</div>
+
+<div class="box hide" id="P1">
+<div class="pbar"><div class="pfill" id="PF"></div></div>
+<div class="pinfo"><span id="RL"></span><span id="SC"></span></div>
+<div class="steps" id="ST"></div>
+</div>
+
+<div class="box hide" id="P2">
+<h2 id="RT"></h2>
+<p class="sub" id="RD"></p>
+<div id="NC"></div>
+<div class="acts">
+<div class="bt bt-ok" id="BC" role="button" tabindex="0">Confirmar</div>
+<div class="bt bt-cl" id="BL" role="button" tabindex="0">Limpiar</div>
+</div>
+</div>
+
+<div class="box hide" id="P3">
+<div class="res">
+<h2>¡Gracias por tu participación!</h2>
+<p id="VT" style="color:#D6EAF8;font-size:13px;margin-bottom:10px"></p>
+<p style="color:#D4A843;font-size:14px;font-weight:600">Tus 3 nombres favoritos:</p>
+<div id="WL"></div>
+<p style="color:#D6EAF8;font-size:13px;margin-top:12px">Copia el resultado y envíaselo a Gio por WhatsApp</p>
+</div>
+<div class="cbox" id="CB"></div>
+<div class="acts" style="margin-top:10px">
+<div class="bt bt-gd" id="CP" role="button" tabindex="0">Copiar resultado</div>
+</div>
+</div>
+</div>
+
+<script>
+var NAMES = {
+"Valor + IA":["Valora AI","Valtia","Datavra","Valorix","Ebigda AI","Valio","Valuen","Genvalor","Datavex","Evalua AI"],
+"Potenciación Humana":["Augma","Augora","Amplia AI","Potencya","Eleva AI","Impulzia","Magnova","Expandia","Capaccia","Empodera AI"],
+"Inteligencia":["Syntra","Cognira","Mentis AI","Intellia","Novasynth","Cerebrix","Sapient AI","Cognova","Neuria","Pensarix"],
+"Núcleo / Motor":["Kerno AI","Nuxia","Axiona AI","Motiva AI","Forgia","Nucleon AI","Pivota","Driva AI","Turbia","Impulsix"],
+"Tecnología / Datos":["Vektora","Datora AI","Tensorix","Grafyx AI","Pixelia","Byteva","Quantia","Neuronix","Algorya","Matrixa AI"],
+"Transformación":["Transforma AI","Evolvio","Morphia","Catalis AI","Muta AI","Adapta","Renova AI","Iterix","Metamorfa","Progresa AI"],
+"Conexión / Sinergia":["Synkro AI","Nexvia","Konekta AI","Fusiona","Enlaza AI","Integria","Vinculum AI","Unova","Confluex","Entrelaza AI"],
+"Velocidad / Eficiencia":["Raptor AI","Veloxia","Agilyx","Optima AI","Precisia","Efektia","Swiftra AI","Instania","Proxima AI","Fluxa"],
+"Global / Europeo":["Talon AI","Arktis AI","Nordvex","Skandia AI","Borealis AI","Estova","Altius AI","Eureka AI","Zentra","Orbita AI"],
+"Visión / Futuro":["Visora AI","Futuria","Novaxis","Prospera AI","Lumina AI","Horizonte AI","Pionerix","Innova AI","Frontera AI","Vanguardia AI"],
+"Top Picks":["Aigentis","Nexora","Quantia","Axentis","Neurix","Cognivum","Orkestria","Valentra","Agentra","Lumora","Syntrix","Zentrix","Decisia AI","Stratmind"]
+};
+
+var ROUNDS = [
+{to:50,label:"114 a 50",desc:"Elige los 50 nombres que mas te gusten"},
+{to:30,label:"50 a 30",desc:"De tus 50, elige los 30 mejores"},
+{to:20,label:"30 a 20",desc:"De tus 30, elige los 20 mejores"},
+{to:10,label:"20 a 10",desc:"De tus 20, elige los 10 mejores"},
+{to:5,label:"10 a 5",desc:"De tus 10, elige los 5 mejores"},
+{to:3,label:"5 a 3",desc:"Ultima ronda: elige tus 3 favoritos definitivos"}
+];
+
+var voter = "";
+var round = 0;
+var active = [];
+var sel = {};
+var hist = [];
+var cats = [];
+
+function init() {
+  cats = [];
+  for (var k in NAMES) {
+    if (NAMES.hasOwnProperty(k)) {
+      cats.push(k);
+      for (var i = 0; i < NAMES[k].length; i++) {
+        active.push(NAMES[k][i]);
+      }
+    }
+  }
+
+  var b0 = document.getElementById("B0");
+  b0.onclick = doStart;
+  b0.ontouchstart = function(e) { e.preventDefault(); doStart(); };
+
+  var bc = document.getElementById("BC");
+  bc.onclick = doConfirm;
+  bc.ontouchstart = function(e) { e.preventDefault(); doConfirm(); };
+
+  var bl = document.getElementById("BL");
+  bl.onclick = doClear;
+  bl.ontouchstart = function(e) { e.preventDefault(); doClear(); };
+
+  var cp = document.getElementById("CP");
+  cp.onclick = doCopy;
+  cp.ontouchstart = function(e) { e.preventDefault(); doCopy(); };
+}
+
+function doStart() {
+  var v = document.getElementById("NM").value;
+  if (!v || v.replace(/\s/g,"").length < 2) {
+    alert("Por favor escribe tu nombre antes de comenzar.");
+    document.getElementById("NM").focus();
+    return;
+  }
+  voter = v.replace(/^\s+|\s+$/g,"");
+  document.getElementById("P0").className = "box hide";
+  document.getElementById("P1").className = "box";
+  document.getElementById("P2").className = "box";
+  draw();
+}
+
+function doConfirm() {
+  var r = ROUNDS[round];
+  var chosen = [];
+  for (var k in sel) { if (sel.hasOwnProperty(k) && sel[k]) chosen.push(k); }
+  if (chosen.length !== r.to) {
+    alert("Necesitas exactamente " + r.to + " selecciones. Tienes " + chosen.length + ".");
+    return;
+  }
+  hist.push({rn: round+1, label: r.label, chosen: chosen.slice()});
+  active = chosen.slice();
+  sel = {};
+  round++;
+  if (round >= ROUNDS.length) {
+    finish();
+  } else {
+    draw();
+    window.scrollTo(0, 0);
+  }
+}
+
+function doClear() {
+  sel = {};
+  draw();
+}
+
+function doCopy() {
+  var el = document.getElementById("CB");
+  var t = el.innerText || el.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function(){
+      alert("Copiado! Pegalo en WhatsApp.");
+    }, function(){
+      fbCopy(t);
+    });
+  } else {
+    fbCopy(t);
+  }
+}
+
+function fbCopy(t) {
+  var ta = document.createElement("textarea");
+  ta.value = t;
+  ta.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); alert("Copiado! Pegalo en WhatsApp."); }
+  catch(e) { alert("Manten presionado el texto para seleccionarlo y copiarlo manualmente."); }
+  document.body.removeChild(ta);
+}
+
+function countSel() {
+  var c = 0;
+  for (var k in sel) { if (sel.hasOwnProperty(k) && sel[k]) c++; }
+  return c;
+}
+
+function draw() {
+  var r = ROUNDS[round];
+  var count = countSel();
+
+  document.getElementById("PF").style.width = Math.round((round / ROUNDS.length) * 100) + "%";
+  document.getElementById("RL").textContent = "Ronda " + (round+1) + " de " + ROUNDS.length;
+  document.getElementById("SC").textContent = count + " / " + r.to + " seleccionados";
+
+  var sh = "";
+  for (var i = 0; i < ROUNDS.length; i++) {
+    var cls = i < round ? "stp s-done" : i === round ? "stp s-now" : "stp s-wait";
+    sh += '<span class="' + cls + '">' + ROUNDS[i].label + '</span>';
+  }
+  document.getElementById("ST").innerHTML = sh;
+
+  document.getElementById("RT").innerHTML = "Ronda " + (round+1) + ": Elige " + r.to + ' <span class="cnt">' + count + "/" + r.to + "</span>";
+  document.getElementById("RD").textContent = r.desc;
+
+  var h = "";
+  for (var ci = 0; ci < cats.length; ci++) {
+    var cat = cats[ci];
+    var ns = NAMES[cat];
+    var has = [];
+    for (var ni = 0; ni < ns.length; ni++) {
+      if (indexOf(active, ns[ni]) !== -1) has.push(ns[ni]);
+    }
+    if (has.length === 0) continue;
+    h += '<div class="cat">' + cat + "</div>";
+    h += '<div class="grid">';
+    for (var j = 0; j < has.length; j++) {
+      var nm = has[j];
+      var on = sel[nm] ? " on" : "";
+      h += '<div class="card' + on + '" data-n="' + esc(nm) + '">' + esc(nm) + "</div>";
+    }
+    h += "</div>";
+  }
+  document.getElementById("NC").innerHTML = h;
+
+  // Bind card clicks
+  var cards = document.getElementById("NC").getElementsByClassName("card");
+  for (var x = 0; x < cards.length; x++) {
+    bindCard(cards[x]);
+  }
+
+  // Button state
+  var bc = document.getElementById("BC");
+  if (count === r.to) {
+    bc.textContent = "Confirmar mis " + r.to + " favoritos";
+    bc.style.opacity = "1";
+    bc.removeAttribute("disabled");
+  } else if (count > r.to) {
+    bc.textContent = "Tienes " + count + " (maximo " + r.to + ")";
+    bc.style.opacity = ".5";
+    bc.setAttribute("disabled","disabled");
+  } else {
+    bc.textContent = "Faltan " + (r.to - count) + " por elegir";
+    bc.style.opacity = ".5";
+    bc.setAttribute("disabled","disabled");
+  }
+}
+
+function bindCard(card) {
+  var handler = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var nm = card.getAttribute("data-n");
+    if (sel[nm]) {
+      delete sel[nm];
+    } else {
+      var cnt = countSel();
+      if (cnt >= ROUNDS[round].to) {
+        alert("Ya tienes " + ROUNDS[round].to + ". Quita uno primero.");
+        return;
+      }
+      sel[nm] = true;
+    }
+    draw();
+  };
+  card.onclick = handler;
+  card.ontouchstart = function(e) {
+    e.preventDefault();
+    handler(e);
+  };
+}
+
+function indexOf(arr, val) {
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i] === val) return i;
+  }
+  return -1;
+}
+
+function esc(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function finish() {
+  document.getElementById("P1").className = "box hide";
+  document.getElementById("P2").className = "box hide";
+  document.getElementById("P3").className = "box";
+  document.getElementById("VT").textContent = "Participante: " + voter;
+
+  var wh = "";
+  for (var i = 0; i < active.length; i++) {
+    wh += '<span class="win">' + esc(active[i]) + "</span>";
+  }
+  document.getElementById("WL").innerHTML = wh;
+
+  var d = new Date();
+  var fecha = d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear();
+
+  var t = "ENCUESTA NOMBRE DE EMPRESA AI\n";
+  t += "Participante: " + voter + "\n";
+  t += "Fecha: " + fecha + "\n\n";
+  t += "MIS 3 NOMBRES FAVORITOS:\n";
+  for (var i = 0; i < active.length; i++) {
+    t += (i+1) + ". " + active[i] + "\n";
+  }
+  t += "\nHISTORIAL:\n";
+  for (var i = 0; i < hist.length; i++) {
+    t += "Ronda " + hist[i].rn + " (" + hist[i].label + "): " + hist[i].chosen.join(", ") + "\n";
+  }
+  document.getElementById("CB").textContent = t;
+}
+
+// Start everything when page loads
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
